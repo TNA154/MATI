@@ -87,7 +87,156 @@
 
         </section>
 
+
+<!-- Explore Section -->
+<section class="explore" id="explore">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            EXPLORE MATI
+        </span>
+
+        <h2>
+            Discover the Science of Our World
+        </h2>
+
+        <p>
+            Explore interconnected scientific disciplines
+            through knowledge, research and interactive tools.
+        </p>
+
+    </div>
+
+    <div class="engine-grid">
+
+        <!-- Engine 1 -->
+        <article class="engine-card">
+            <span class="engine-number">01</span>
+            <h3>Soil Intelligence</h3>
+            <p>
+                Explore soil properties, classification,
+                genesis, fertility and soil-water relationships.
+            </p>
+            <a href="#soil">Explore Soil →</a>
+        </article>
+
+        <!-- Engine 2 -->
+        <article class="engine-card">
+            <span class="engine-number">02</span>
+            <h3>Crop Intelligence</h3>
+            <p>
+                Understand crop requirements, soil-crop matching,
+                irrigation and nutrient management.
+            </p>
+            <a href="#crops">Explore Crops →</a>
+        </article>
+
+        <!-- Engine 3 -->
+        <article class="engine-card">
+            <span class="engine-number">03</span>
+            <h3>Environmental Simulator</h3>
+            <p>
+                Investigate environmental processes through
+                scientific models and interactive simulations.
+            </p>
+            <a href="#simulation">Explore Models →</a>
+        </article>
+
+        <!-- Engine 4 -->
+        <article class="engine-card">
+            <span class="engine-number">04</span>
+            <h3>Geographic Intelligence</h3>
+            <p>
+                Explore Bangladesh through GIS, AEZ maps,
+                soil data and environmental information.
+            </p>
+            <a href="#geography">Explore Maps →</a>
+        </article>
+
+        <!-- Engine 5 -->
+        <article class="engine-card">
+            <span class="engine-number">05</span>
+            <h3>Knowledge & Research Centre</h3>
+            <p>
+                Access scientific explanations, research papers,
+                datasets, methods and learning resources.
+            </p>
+            <a href="#research">Explore Research →</a>
+        </article>
+
+        <!-- Engine 6 -->
+        <article class="engine-card">
+            <span class="engine-number">06</span>
+            <h3>Crop Discovery Lab</h3>
+            <p>
+                Investigate the potential of new and
+                underutilized crops for Bangladesh.
+            </p>
+            <a href="#discovery">Discover Crops →</a>
+        </article>
+
+    </div>
+
+</section>
+
+
+<!-- Soil pH Explorer -->
+<section class="ph-explorer" id="ph-explorer">
+
+    <div class="section-heading">
+        <span class="section-label">INTERACTIVE SOIL SCIENCE</span>
+
+        <h2>Soil pH Explorer</h2>
+
+        <p>
+            Explore how soil acidity and alkalinity
+            influence soil conditions.
+        </p>
+    </div>
+
+    <div class="ph-tool">
+
+        <div class="ph-display">
+            <span>YOUR SOIL pH</span>
+            <h3 id="ph-value">6.5</h3>
+            <p id="ph-status">Slightly acidic</p>
+        </div>
+
+        <div class="ph-control">
+
+            <label for="ph-slider">
+                Adjust soil pH
+            </label>
+
+            <input
+                type="range"
+                id="ph-slider"
+                min="3"
+                max="10"
+                step="0.1"
+                value="6.5"
+            >
+
+            <div class="ph-range">
+                <span>3.0 — Acidic</span>
+                <span>10.0 — Alkaline</span>
+            </div>
+
+            <p id="ph-description">
+                Most crops can grow well in this pH range,
+                although crop requirements vary.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
     </main>
+<script src="js/main.js"></script>
 
 </body>
 </html>

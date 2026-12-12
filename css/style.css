@@ -450,3 +450,271 @@ nav a:hover {
     }
 
 }
+
+/* =========================
+   DYNAMIC pH VISUAL SCALE
+========================= */
+
+.ph-visual-scale {
+    margin-top: 30px;
+}
+
+/* Colored scale bar */
+
+.ph-scale-bar {
+    height: 16px;
+    border-radius: 20px;
+    position: relative;
+
+    background: linear-gradient(
+        to right,
+        #b65b48,
+        #cb8650,
+        #d5b75c,
+        #8ca66b,
+        #477c57,
+        #477c85,
+        #55739a
+    );
+}
+
+/* Moving indicator */
+
+.ph-scale-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 20px;
+    height: 20px;
+
+    background-color: #ffffff;
+    border: 3px solid #244b35;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease;
+}
+
+/* Scale labels */
+
+.ph-scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.ph-scale-labels span {
+    color: #718076;
+    font-size: 11px;
+}
+
+/* =========================
+   MATI CROP pH EXPLORER
+========================= */
+
+.crop-explorer {
+    background-color: #ffffff;
+    padding: 100px 30px;
+}
+
+.crop-tool {
+    max-width: 850px;
+    margin: 0 auto;
+
+    background-color: #f8faf7;
+    border: 1px solid #e5eae3;
+    border-radius: 12px;
+    padding: 40px;
+}
+
+/* Crop selection */
+
+.crop-selection {
+    margin-bottom: 35px;
+}
+
+.crop-selection label {
+    display: block;
+    color: #244b35;
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#crop-select {
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid #d8e3d8;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #26352b;
+
+    font-size: 15px;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+#crop-select:focus {
+    outline: 2px solid #668b70;
+    outline-offset: 2px;
+}
+
+/* Crop result */
+
+.crop-result {
+    background-color: #ffffff;
+    border: 1px solid #e5eae3;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.crop-result span {
+    color: #668b70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.crop-result h3 {
+    color: #244b35;
+    font-size: 42px;
+    margin: 12px 0 18px;
+}
+
+.crop-result h4 {
+    color: #38664b;
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.crop-result p {
+    color: #59665d;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .crop-explorer {
+        padding: 70px 20px;
+    }
+
+    .crop-tool {
+        padding: 22px;
+    }
+
+    .crop-result {
+        padding: 22px;
+    }
+
+    .crop-result h3 {
+        font-size: 34px;
+    }
+
+}
+
+/* =========================
+   CROP SCIENTIFIC SOURCE
+========================= */
+
+.crop-source {
+    margin-top: 30px;
+    padding: 20px;
+
+    background-color: #f5f7f2;
+    border-left: 3px solid #668b70;
+    border-radius: 4px;
+}
+
+.crop-source p {
+    color: #59665d;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 8px;
+}
+
+.crop-source strong {
+    color: #244b35;
+}
+
+.crop-source a {
+    display: inline-block;
+    margin-top: 8px;
+
+    color: #38664b;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.crop-source a:hover {
+    text-decoration: underline;
+}
+
+/* =========================
+   CROP pH RANGE COMPARISON
+========================= */
+
+.crop-range-visual {
+    margin: 25px 0 35px;
+}
+
+.crop-range-track {
+    position: relative;
+    width: 100%;
+    height: 18px;
+
+    background-color: #e3e9e1;
+    border-radius: 20px;
+}
+
+/* Crop's preferred pH interval */
+
+.crop-optimum-range {
+    position: absolute;
+    top: 0;
+    height: 100%;
+
+    background-color: #668b70;
+    border-radius: 20px;
+
+    transition: left 0.2s ease, width 0.2s ease;
+}
+
+/* Selected soil pH */
+
+.crop-ph-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 22px;
+    height: 22px;
+
+    background-color: #ffffff;
+    border: 3px solid #244b35;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+    transition: left 0.2s ease;
+    z-index: 2;
+}
+
+/* Scale labels */
+
+.crop-range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.crop-range-labels span {
+    color: #718076;
+    font-size: 11px;
+}
+

@@ -218,15 +218,142 @@
                 value="6.5"
             >
 
-            <div class="ph-range">
-                <span>3.0 — Acidic</span>
-                <span>10.0 — Alkaline</span>
-            </div>
+
+<div class="ph-visual-scale">
+
+    <div class="ph-scale-bar">
+        <div class="ph-scale-marker" id="ph-marker"></div>
+    </div>
+
+    <div class="ph-scale-labels">
+        <span>3 — Acidic</span>
+        <span>7 — Neutral</span>
+        <span>10 — Alkaline</span>
+    </div>
+
+</div>
+
+
+           
 
             <p id="ph-description">
                 Most crops can grow well in this pH range,
                 although crop requirements vary.
             </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Crop pH Suitability Explorer -->
+<section class="crop-explorer" id="crop-explorer">
+
+    <div class="section-heading">
+
+        <span class="section-label">
+            INTERACTIVE CROP SCIENCE
+        </span>
+
+        <h2>Crop pH Suitability Explorer</h2>
+
+        <p>
+            Compare soil pH with the general optimum
+            pH requirements of different crops.
+        </p>
+
+    </div>
+
+    <div class="crop-tool">
+
+        <div class="crop-selection">
+
+            <label for="crop-select">
+                Select a crop
+            </label>
+
+            <select id="crop-select">
+
+                <option value="rice">Rice</option>
+                <option value="maize">Maize</option>
+                <option value="wheat">Wheat</option>
+                <option value="mustard">Mustard</option>
+                <option value="groundnut">Groundnut</option>
+                <option value="potato">Potato</option>
+                <option value="tomato">Tomato</option>
+                <option value="jute">Jute</option>
+
+            </select>
+
+        </div>
+
+        <div class="crop-result">
+
+            <span>OPTIMUM SOIL pH RANGE</span>
+
+            <h3 id="crop-ph-range">4.0 – 6.0</h3>
+
+
+<div class="crop-range-visual">
+
+    <div class="crop-range-track">
+        <div
+            class="crop-optimum-range"
+            id="crop-optimum-range"
+        ></div>
+
+        <div
+            class="crop-ph-marker"
+            id="crop-ph-marker"
+        ></div>
+    </div>
+
+    <div class="crop-range-labels">
+        <span>pH 3</span>
+        <span>pH 10</span>
+    </div>
+
+</div>
+
+
+            <h4 id="crop-status">
+                Waiting for analysis
+            </h4>
+
+            <p id="crop-description">
+                Select a crop and adjust the soil pH
+                to see the suitability interpretation.
+            </p>
+
+
+<div class="crop-source">
+
+    <p>
+        <strong>Scientific reference:</strong>
+        FAO Soils Bulletin No. 56, Table 13.
+    </p>
+
+    <p>
+        Measurement basis: pH measured in water (pH-H₂O).
+    </p>
+
+    <p>
+        These are general optimum ranges, not
+        Bangladesh-specific crop recommendations.
+    </p>
+
+    <a
+        href="https://www.fao.org/4/s8930e/s8930e.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+    >
+        View original FAO publication →
+    </a>
+
+</div>
+
 
         </div>
 

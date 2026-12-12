@@ -220,3 +220,146 @@ phSlider.addEventListener("input", updateCropSuitability);
 
 // Display the initial result
 updateCropSuitability();
+
+
+// MATI CROP DISCOVERY FILTERS
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const discoveryCards = document.querySelectorAll(".discovery-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const selectedCategory = button.dataset.category;
+
+        // Update active button
+        filterButtons.forEach(btn => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        // Show or hide crop cards
+        discoveryCards.forEach(card => {
+
+            const cardCategory = card.dataset.category;
+
+            if (
+                selectedCategory === "all" ||
+                selectedCategory === cardCategory
+            ) {
+                card.style.display = "flex";
+            } else {
+                card.style.display = "none";
+            }
+
+        });
+
+    });
+
+});
+
+// MATI CROP PROFILE INTERACTION
+
+const cropProfile = document.getElementById("cropProfile");
+const closeProfile = document.getElementById("closeProfile");
+
+const profileName = document.getElementById("profileName");
+const profileScientific = document.getElementById("profileScientific");
+const profileDescription = document.getElementById("profileDescription");
+const profileStatus = document.getElementById("profileStatus");
+
+
+const cropProfiles = {
+
+    "Rice": {
+        scientific: "Oryza sativa L.",
+        description: "A major cereal crop and staple food in Bangladesh. Its performance depends on variety, water regime, soil conditions and crop management.",
+        status: "Established"
+    },
+
+    "Dragon Fruit": {
+        scientific: "Selenicereus undatus",
+        description: "A tropical climbing cactus cultivated for its edible fruit. Investigating soil drainage, water availability, temperature and production economics is important for successful cultivation.",
+        status: "Established"
+    },
+
+    "Quinoa": {
+        scientific: "Chenopodium quinoa Willd.",
+        description: "A salt-tolerant pseudocereal originating in the Andean region. Its adaptation, grain production and economic feasibility under Bangladesh conditions require further investigation.",
+        status: "Experimental"
+    },
+
+    "Broccoli": {
+        scientific: "Brassica oleracea var. italica",
+        description: "A cool-season vegetable crop. Temperature, soil fertility, irrigation and planting season strongly influence its growth and head development.",
+        status: "Established"
+    },
+        "Blueberry": {
+        scientific: "Vaccinium corymbosum",
+        description: "A fruit crop that generally requires strongly acidic, well-drained soil. Its adaptation to Bangladesh conditions needs investigation, particularly regarding soil pH, temperature and water management.",
+        status: "Exploratory"
+    },
+
+    "Saffron": {
+        scientific: "Crocus sativus L.",
+        description: "A high-value spice crop that develops from a corm. Its cultivation requires suitable temperature, seasonal conditions and well-drained soil. Its feasibility under Bangladesh conditions remains to be investigated.",
+        status: "Exploratory"
+    }
+
+};
+
+
+const discoverButtons = document.querySelectorAll(".discover-btn");
+
+discoverButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        const card = button.closest(".discovery-card");
+        const cropName = card.querySelector("h3").textContent;
+console.log("Selected crop:", cropName);
+console.log("Available profile:", cropProfiles[cropName]);
+        const crop = cropProfiles[cropName];
+
+        if (!crop) {
+            return;
+        }
+
+        profileName.textContent = cropName;
+        profileScientific.textContent = crop.scientific;
+        profileDescription.textContent = crop.description;
+        profileStatus.textContent = crop.status;
+
+        cropProfile.style.display = "flex";
+
+    });
+
+});
+
+// Close using the X button
+
+closeProfile.addEventListener("click", () => {
+    cropProfile.style.display = "none";
+});
+
+// Close by clicking outside the panel
+
+cropProfile.addEventListener("click", event => {
+
+    if (event.target === cropProfile) {
+        cropProfile.style.display = "none";
+    }
+
+});
+
+// Close using Escape key
+
+document.addEventListener("keydown", event => {
+
+    if (event.key === "Escape") {
+        cropProfile.style.display = "none";
+    }
+
+});

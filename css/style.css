@@ -1,0 +1,231 @@
+
+/* MATI - Global styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7f2;
+    color: #26352b;
+    line-height: 1.6;
+}
+
+h1 {
+    color: #244b35;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+p {
+    font-size: 18px;
+}
+
+/* =========================
+   MATI NAVIGATION BAR
+========================= */
+
+header {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e9e4;
+}
+
+nav {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: bold;
+    color: #244b35;
+    letter-spacing: 2px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 35px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #26352b;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #668b70;
+}
+
+/* =========================
+   MATI HERO SECTION
+========================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 600px;
+    margin: 0 auto;
+    padding: 90px 30px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 60px;
+}
+
+/* Hero text */
+
+.hero-label {
+    display: inline-block;
+    color: #668b70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+.hero-content h1 {
+    color: #244b35;
+    font-size: 54px;
+    line-height: 1.15;
+    margin-bottom: 25px;
+    max-width: 650px;
+}
+
+.hero-content p {
+    color: #59665d;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 550px;
+}
+
+/* Hero buttons */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    margin-top: 35px;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-block;
+    padding: 13px 24px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.btn-primary {
+    background-color: #244b35;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #38664b;
+}
+
+.btn-secondary {
+    border: 1px solid #244b35;
+    color: #244b35;
+}
+
+.btn-secondary:hover {
+    background-color: #e8eee8;
+}
+
+/* Scientific visual panel */
+
+.hero-visual {
+    min-height: 350px;
+    background-color: #e7eee7;
+    border: 1px solid #d8e3d8;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px;
+}
+
+.visual-content {
+    width: 100%;
+}
+
+.visual-content span {
+    color: #668b70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.visual-content h2 {
+    color: #244b35;
+    font-size: 25px;
+    line-height: 1.5;
+    margin-top: 25px;
+}
+
+.visual-line {
+    width: 65px;
+    height: 3px;
+    background-color: #668b70;
+    margin: 25px 0;
+}
+
+.visual-content p {
+    color: #59665d;
+    font-size: 14px;
+}
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 18px 20px;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 70px 20px;
+        gap: 45px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+    }
+
+    .hero-content p {
+        font-size: 16px;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+    }
+
+}

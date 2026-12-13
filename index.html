@@ -672,8 +672,151 @@
 </div>
 
 
-    </main>
+ 
+</div>
+
+<!-- MATI ENVIRONMENTAL SIMULATOR -->
+
+<section class="environmental-simulator" id="simulator">
+
+    <div class="section-heading">
+        <span>MATI / ENVIRONMENTAL SIMULATOR</span>
+
+        <h2>Understand Environmental Processes.</h2>
+
+        <p>
+            Explore water movement and environmental
+            processes through scientific calculations.
+        </p>
+    </div>
+
+    <!-- SOIL WATER BALANCE CALCULATOR -->
+
+   
+<div class="water-balance-tool">
+
+    <h3>Soil Water Balance Calculator</h3>
+
+<p>
+    Estimate daily changes in soil water storage using
+    precipitation, irrigation, evapotranspiration,
+    surface runoff, and deep drainage. Enter all values
+    as daily water depths in millimetres (mm).
+</p>
+
+    <div class="water-input-grid">
+
+        <div class="water-input">
+            <label for="rainfall">Precipitation (mm)</label>
+            <input type="number" id="rainfall" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="water-input">
+            <label for="irrigation">Irrigation (mm)</label>
+            <input type="number" id="irrigation" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="water-input">
+            <label for="evapotranspiration">Evapotranspiration (mm)</label>
+            <input type="number" id="evapotranspiration" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="water-input">
+            <label for="runoff">Surface Runoff (mm)</label>
+            <input type="number" id="runoff" min="0" step="0.1" value="0">
+        </div>
+
+        <div class="water-input">
+            <label for="drainage">Deep Drainage (mm)</label>
+            <input type="number" id="drainage" min="0" step="0.1" value="0">
+        </div>
+
+    </div>
+
+    <button id="calculate-water-balance">
+        Calculate Water Balance
+    </button>
+
+
+<div class="water-balance-result" id="water-balance-result">
+
+    <span class="result-label">DAILY STORAGE CHANGE</span>
+
+    <h2 id="water-balance-value">0.0 mm</h2>
+
+    <p id="water-balance-status">
+        Enter your values and calculate the water balance.
+    </p>
+
+    <div class="water-balance-breakdown">
+
+        <div class="balance-item">
+            <span>Total Water Input</span>
+            <strong id="water-input-total">0.0 mm</strong>
+        </div>
+
+        <div class="balance-item">
+            <span>Total Water Output</span>
+            <strong id="water-output-total">0.0 mm</strong>
+        </div>
+
+        <div class="balance-item">
+            <span>Net Water Balance</span>
+            <strong id="water-net-total">0.0 mm</strong>
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="water-methodology">
+
+    <h4>How Does This Calculation Work?</h4>
+
+    <div class="water-equation">
+        ΔS = P + I − ET − R − D
+    </div>
+
+    <p>
+        The daily soil water balance estimates the net change
+        in soil water storage by subtracting water losses
+        from water inputs.
+    </p>
+
+    <div class="water-variable-list">
+        <p><strong>ΔS</strong> — Change in soil water storage (mm)</p>
+        <p><strong>P</strong> — Precipitation (mm)</p>
+        <p><strong>I</strong> — Irrigation (mm)</p>
+        <p><strong>ET</strong> — Evapotranspiration (mm)</p>
+        <p><strong>R</strong> — Surface runoff (mm)</p>
+        <p><strong>D</strong> — Deep drainage (mm)</p>
+    </div>
+
+    <div class="water-limitations">
+        <h5>Scientific Limitations</h5>
+        <p>
+            This is a simplified daily water-balance calculation.
+    It assumes that all five water-balance components refer
+    to the same soil control volume and daily time interval.
+    It does not simulate actual soil moisture, root-zone
+    water availability, soil saturation, or plant water stress.
+    All five components must be supplied by the user.
+        </p>
+    </div>
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+</main>
 <script src="js/main.js"></script>
 
 </body>
 </html>
+

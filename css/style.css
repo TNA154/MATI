@@ -241,7 +241,7 @@ nav a:hover {
     }
 }
 
-
+@media (max-width: 768px) {
     .hero {
         grid-template-columns: 1fr;
         min-height: auto;
@@ -1106,4 +1106,328 @@ nav a:hover {
     .crop-profile-panel h2 {
         font-size: 32px;
     }
+}
+
+/* =========================
+   MATI ENVIRONMENTAL SIMULATOR
+========================= */
+
+.environmental-simulator {
+    background-color: #f4f6f1;
+    padding: 100px 30px;
+}
+
+.environmental-simulator .section-heading {
+    max-width: 750px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.environmental-simulator .section-heading span {
+    color: #64836a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.environmental-simulator .section-heading h2 {
+    color: #263d2d;
+    font-size: 38px;
+    margin: 15px 0;
+}
+
+.environmental-simulator .section-heading p {
+    color: #68766b;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* CALCULATOR CONTAINER */
+
+.water-balance-tool {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #e4e9e2;
+    border-radius: 12px;
+}
+
+.water-balance-tool h3 {
+    color: #263d2d;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.water-balance-tool > p {
+    color: #68766b;
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* INPUT GRID */
+
+.water-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.water-input {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.water-input label {
+    color: #405447;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.water-input input {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #dce3da;
+    border-radius: 6px;
+    background-color: #fafbf9;
+    color: #263d2d;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.water-input input:focus {
+    outline: none;
+    border-color: #64836a;
+}
+
+/* CALCULATE BUTTON */
+
+#calculate-water-balance {
+    margin-top: 30px;
+    padding: 14px 24px;
+    min-height: 48px;
+    border: none;
+    border-radius: 6px;
+    background-color: #31583c;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#calculate-water-balance:hover {
+    background-color: #24452e;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 600px) {
+
+    .environmental-simulator {
+        padding: 70px 20px;
+    }
+
+    .environmental-simulator .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .water-balance-tool {
+        padding: 25px 20px;
+    }
+
+    .water-input-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+}
+
+/* =========================
+   WATER BALANCE RESULT
+========================= */
+
+.water-balance-result {
+    margin-top: 30px;
+    padding: 25px;
+    background-color: #f3f7f1;
+    border: 1px solid #dce8d8;
+    border-radius: 8px;
+}
+
+.result-label {
+    color: #64836a;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.water-balance-result h2 {
+    color: #31583c;
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.water-balance-result p {
+    color: #536457;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Result states */
+
+.water-balance-result.positive {
+    background-color: #f0f7ef;
+    border-color: #c9dfc5;
+}
+
+.water-balance-result.negative {
+    background-color: #fff3f1;
+    border-color: #edcfca;
+}
+
+.water-balance-result.negative h2 {
+    color: #b34d40;
+}
+
+.water-balance-result.neutral {
+    background-color: #f4f5f4;
+    border-color: #dedfdd;
+}
+
+/* WATER BALANCE METHODOLOGY */
+
+.water-methodology {
+    margin-top: 35px;
+    padding-top: 28px;
+    border-top: 1px solid #e5e9e3;
+}
+
+.water-methodology h4 {
+    color: #31583c;
+    font-size: 20px;
+    margin-bottom: 16px;
+}
+
+.water-equation {
+    padding: 18px;
+    margin-bottom: 18px;
+    background-color: #f3f7f1;
+    border-radius: 8px;
+    color: #31583c;
+    font-size: 23px;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+.water-methodology > p {
+    color: #536457;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.water-variable-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.water-variable-list p {
+    padding: 12px;
+    background-color: #f7f8f6;
+    border-radius: 6px;
+    color: #536457;
+    font-size: 13px;
+    margin: 0;
+}
+
+.water-variable-list strong {
+    color: #31583c;
+}
+
+.water-limitations {
+    margin-top: 22px;
+    padding: 18px;
+    background-color: #fff8ed;
+    border-left: 3px solid #d9a85b;
+    border-radius: 4px;
+}
+
+.water-limitations h5 {
+    color: #795b2e;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.water-limitations p {
+    color: #665b49;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Mobile methodology layout */
+
+@media (max-width: 600px) {
+
+    .water-variable-list {
+        grid-template-columns: 1fr;
+    }
+
+    .water-equation {
+        font-size: 19px;
+    }
+
+}
+
+/* WATER BALANCE BREAKDOWN */
+
+.water-balance-breakdown {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #dce8d8;
+}
+
+.balance-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid #e5eae2;
+    border-radius: 7px;
+}
+
+.balance-item span {
+    color: #68776a;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.balance-item strong {
+    color: #31583c;
+    font-size: 17px;
+}
+
+/* MOBILE BREAKDOWN */
+
+@media (max-width: 600px) {
+
+    .water-balance-breakdown {
+        grid-template-columns: 1fr;
+    }
+
+    .balance-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
 }

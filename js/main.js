@@ -391,3 +391,124 @@ navLinks.querySelectorAll("a").forEach(link => {
         navToggle.textContent = "☰";
     });
 });
+
+// =========================
+// MATI SOIL WATER BALANCE
+// =========================
+
+// Get input elements
+
+const rainfallInput = document.getElementById("rainfall");
+const irrigationInput = document.getElementById("irrigation");
+const etInput = document.getElementById("evapotranspiration");
+const runoffInput = document.getElementById("runoff");
+const drainageInput = document.getElementById("drainage");
+
+const calculateWaterBalance = document.getElementById(
+    "calculate-water-balance"
+);
+
+const waterBalanceValue = document.getElementById("water-balance-value");
+const waterBalanceStatus = document.getElementById("water-balance-status");
+
+// Calculate daily water balance
+
+calculateWaterBalance.addEventListener("click", () => {
+
+const inputs = [
+    rainfallInput,
+    irrigationInput,
+    etInput,
+    runoffInput,
+    drainageInput
+];
+
+const invalidInput = inputs.some(input =>
+    input.value.trim() === "" ||
+    !Number.isFinite(Number(input.value)) ||
+    Number(input.value) < 0
+);
+
+if (invalidInput) {
+    alert("Please enter valid non-negative numbers in all fields.");
+    return;
+}
+
+    const rainfall = Number(rainfallInput.value);
+    const irrigation = Number(irrigationInput.value);
+    const evapotranspiration = Number(etInput.value);
+    const runoff = Number(runoffInput.value);
+    const drainage = Number(drainageInput.value);
+
+    const waterBalance =
+        rainfall +
+        irrigation -
+        evapotranspiration -
+        runoff -
+        drainage;
+
+    waterBalanceValue.textContent = waterBalance.toFixed(1) + " mm";
+
+// Calculate total water input and output
+
+const totalWaterInput = rainfall + irrigation;
+
+const totalWaterOutput =
+    evapotranspiration + runoff + drainage;
+
+// Update the breakdown display
+
+document.getElementById("water-input-total").textContent =
+    totalWaterInput.toFixed(1) + " mm";
+
+document.getElementById("water-output-total").textContent =
+    totalWaterOutput.toFixed(1) + " mm";
+
+document.getElementById("water-net-total").textContent =
+    waterBalance.toFixed(1) + " mm";
+
+
+const waterBalanceResult = document.getElementById("water-balance-result");
+
+// Remove previous result styling
+
+waterBalanceResult.classList.remove(
+    "positive",
+    "negative",
+    "neutral"
+);
+
+if (waterBalance > 0) {
+
+    waterBalanceStatus.textContent =
+        "Water surplus: soil water storage increased.";
+
+    waterBalanceResult.classList.add("positive");
+
+}
+else if (waterBalance < 0) {
+
+    waterBalanceStatus.textContent =
+        "Water deficit: soil water storage decreased.";
+
+    waterBalanceResult.classList.add("negative");
+
+}
+else {
+
+    waterBalanceStatus.textContent =
+        "Water balance is neutral: no net change in storage.";
+
+    waterBalanceResult.classList.add("neutral");
+
+}
+
+    
+
+});
+
+
+console.log("MATI JavaScript is working!");
+
+
+

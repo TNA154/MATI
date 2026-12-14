@@ -1,0 +1,176 @@
+
+/* =========================
+   MATI SOIL pH EXPLORER
+========================= */
+
+.ph-explorer {
+    padding: 100px 30px;
+    background-color: #f5f7f2;
+}
+
+.ph-tool {
+    max-width: 850px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    background-color: #ffffff;
+    border: 1px solid #e5eae3;
+    border-radius: 12px;
+    padding: 40px;
+}
+
+/* pH display */
+
+.ph-display {
+    background-color: #e7eee7;
+    border-radius: 10px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ph-display span {
+    color: #668b70;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.ph-display h3 {
+    color: #244b35;
+    font-size: 64px;
+    margin: 10px 0;
+}
+
+.ph-display p {
+    color: #38664b;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* pH control */
+
+.ph-control {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.ph-control label {
+    color: #244b35;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+#ph-slider {
+    width: 100%;
+    accent-color: #38664b;
+    cursor: pointer;
+}
+
+.ph-range {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+}
+
+.ph-range span {
+    color: #718076;
+    font-size: 12px;
+}
+
+#ph-description {
+    color: #59665d;
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 35px;
+}
+
+/* Dynamic pH visual scale */
+
+.ph-visual-scale {
+    margin-top: 30px;
+}
+
+.ph-scale-bar {
+    height: 16px;
+    border-radius: 20px;
+    position: relative;
+    background: linear-gradient(
+        to right,
+        #b65b48,
+        #cb8650,
+        #d5b75c,
+        #8ca66b,
+        #477c57,
+        #477c85,
+        #55739a
+    );
+}
+
+.ph-scale-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    background-color: #ffffff;
+    border: 3px solid #244b35;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: left 0.15s ease;
+}
+
+.ph-scale-labels {
+    position: relative;
+    height: 20px;
+    margin-top: 12px;
+}
+
+.ph-scale-labels span {
+    position: absolute;
+    color: #718076;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.ph-scale-labels span:nth-child(1) {
+    left: 0;
+}
+
+.ph-scale-labels span:nth-child(2) {
+    left: 57.142857%;
+    transform: translateX(-50%);
+}
+
+.ph-scale-labels span:nth-child(3) {
+    right: 0;
+}
+
+.ph-scale-labels span {
+    color: #718076;
+    font-size: 11px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .ph-explorer {
+        padding: 70px 20px;
+    }
+
+    .ph-tool {
+        grid-template-columns: 1fr;
+        padding: 25px;
+        gap: 25px;
+    }
+
+    .ph-display h3 {
+        font-size: 52px;
+    }
+}

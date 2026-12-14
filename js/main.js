@@ -364,33 +364,7 @@ document.addEventListener("keydown", event => {
 
 });
 
-// MATI MOBILE NAVIGATION
 
-const navToggle = document.getElementById("navToggle");
-const navLinks = document.getElementById("navLinks");
-
-navToggle.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("active");
-
-    navToggle.setAttribute("aria-expanded", isOpen);
-    navToggle.setAttribute(
-        "aria-label",
-        isOpen ? "Close navigation menu" : "Open navigation menu"
-    );
-
-    navToggle.textContent = isOpen ? "✕" : "☰";
-});
-
-// Close menu after selecting a link
-
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        navToggle.setAttribute("aria-expanded", "false");
-        navToggle.setAttribute("aria-label", "Open navigation menu");
-        navToggle.textContent = "☰";
-    });
-});
 
 // =========================
 // MATI SOIL WATER BALANCE

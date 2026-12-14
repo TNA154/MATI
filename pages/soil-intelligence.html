@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MATI | Soil Intelligence</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/engines/soil/ph-explorer.css">
+</head>
+
+<body>
+
+    <!-- Website Header -->
+    <header>
+        <nav>
+            <div class="logo">MATI</div>
+
+            <button class="nav-toggle"
+                    id="navToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+            <ul id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#explore">Explore</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Soil pH Explorer -->
+        <section class="ph-explorer" id="ph-explorer">
+
+            <div class="section-heading">
+                <span class="section-label">
+                    INTERACTIVE SOIL SCIENCE
+                </span>
+
+                <h2>Soil pH Explorer</h2>
+
+                <p>
+                    Explore how soil acidity and alkalinity
+                    influence soil conditions.
+                </p>
+            </div>
+
+            <div class="ph-tool">
+
+                <div class="ph-display">
+                    <span>YOUR SOIL pH</span>
+                    <h3 id="ph-value">6.5</h3>
+                    <p id="ph-status">Slightly acidic</p>
+                </div>
+
+                <div class="ph-control">
+
+                    <label for="ph-slider">
+                        Adjust soil pH
+                    </label>
+
+                    <input
+                        type="range"
+                        id="ph-slider"
+                        min="3"
+                        max="10"
+                        step="0.1"
+                        value="6.5"
+                    >
+
+                    <div class="ph-visual-scale">
+
+                        <div class="ph-scale-bar">
+                            <div
+                                class="ph-scale-marker"
+                                id="ph-marker">
+                            </div>
+                        </div>
+
+                        <div class="ph-scale-labels">
+                            <span>3 — Acidic</span>
+                            <span>7 — Neutral</span>
+                            <span>10 — Alkaline</span>
+                        </div>
+
+                    </div>
+
+                    <p id="ph-description">
+                        Most crops can grow well in this pH range,
+                        although crop requirements vary.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+    <script src="../js/components/navigation.js"></script>
+<script src="../js/engines/soil/ph-explorer.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+
+/* ==============================
+   MATI EARTH EXPLORER
+============================== */
+
+.earth-explorer {
+    padding: 70px 30px 100px;
+    background-color: #f5f7f2;
+    min-height: 80vh;
+}
+
+/* Main workspace */
+
+.earth-workspace {
+    max-width: 1400px;
+    margin: 50px auto 0;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 24px;
+    align-items: stretch;
+}
+
+/* Map panel */
+
+.earth-map-panel {
+    background-color: #ffffff;
+    border: 1px solid #e5eae3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.map-header {
+    min-height: 65px;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e5eae3;
+}
+
+.map-header h2 {
+    color: #244b35;
+    font-size: 18px;
+    margin: 0;
+}
+
+.map-header span {
+    color: #668b70;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* Map placeholder */
+
+#earth-map {
+    width: 100%;
+    height: 600px;
+    background-color: #e9eee7;
+}
+
+/* Scientific information panel */
+
+.earth-info-panel {
+    background-color: #ffffff;
+    border: 1px solid #e5eae3;
+    border-radius: 12px;
+    padding: 28px;
+}
+
+.earth-info-panel h2 {
+    color: #244b35;
+    font-size: 20px;
+    margin: 0 0 16px;
+}
+
+.earth-info-panel > p {
+    color: #59665d;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.earth-info-content {
+    margin-top: 30px;
+    padding: 20px;
+    background-color: #f5f7f2;
+    border-radius: 8px;
+}
+
+.earth-info-content p {
+    color: #718076;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1000px) {
+
+    .earth-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .earth-info-panel {
+        min-height: 200px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .earth-explorer {
+        padding: 50px 16px 70px;
+    }
+
+    .map-header {
+        padding: 16px;
+    }
+
+    #earth-map {
+    height: 400px;
+}
+    .earth-info-panel {
+        padding: 22px;
+    }
+
+}
+/* Geographic coordinate display */
+
+.coordinate-display {
+    background-color: #ffffff;
+    padding: 8px 12px;
+    border: 1px solid #dce5da;
+    border-radius: 5px;
+    color: #244b35;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 0 1px 5px rgba(0, 0, 0, 0.15);
+}

@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MATI | Earth Explorer</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+>
+    <link rel="stylesheet" href="../css/engines/geography/earth-explorer.css">
+</head>
+
+<body>
+
+    <!-- Shared Website Navigation -->
+    <header>
+        <nav>
+            <div class="logo">MATI</div>
+
+            <button class="nav-toggle"
+                    id="navToggle"
+                    aria-label="Open navigation menu"
+                    aria-expanded="false"
+                    aria-controls="navLinks">
+                ☰
+            </button>
+
+            <ul id="navLinks">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#explore">Explore</a></li>
+                <li><a href="../index.html#research">Research</a></li>
+                <li><a href="../index.html#about">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Earth Explorer Introduction -->
+        <section class="earth-explorer">
+
+            <div class="section-heading">
+                <span class="section-label">
+                    BANGLADESH GEOGRAPHIC INTELLIGENCE
+                </span>
+
+                <h1>Earth Explorer</h1>
+
+                <p>
+                    Explore the landscapes, soils, geology,
+                    climate and environmental systems of Bangladesh.
+                </p>
+            </div>
+
+            <!-- Main Exploration Workspace -->
+            <div class="earth-workspace">
+
+                <!-- Geographic Map -->
+                <div class="earth-map-panel">
+
+                    <div class="map-header">
+                        <h2>Geographic Explorer</h2>
+                        <span>Bangladesh</span>
+                    </div>
+
+                   <div id="earth-map"></div>
+
+                </div>
+
+                <!-- Scientific Information Panel -->
+                <aside class="earth-info-panel">
+
+                    <h2>Explore Bangladesh</h2>
+
+                    <p>
+                        Select a geographic feature on the map
+                        to explore its scientific characteristics.
+                    </p>
+
+                    <div class="earth-info-content">
+                        <p>
+                            No geographic feature selected.
+                        </p>
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared and Engine Scripts -->
+    <script src="../js/components/navigation.js"></script>
+    <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin="">
+</script>
+    <script src="../js/engines/geography/earth-explorer.js"></script>
+
+</body>
+</html>

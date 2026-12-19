@@ -51,6 +51,7 @@ if (mapElement && typeof L !== "undefined") {
     // ==============================
     // AEZ 1 — CANDIDATE GEOJSON LAYER
     // ==============================
+let aez1Layer = null;
 
     fetch("../data/bangladesh/aez/candidates/aez_1_old_himalayan_piedmont_candidate.geojson")
         .then(response => {
@@ -62,14 +63,14 @@ if (mapElement && typeof L !== "undefined") {
         })
         .then(data => {
 
-            const aez1Layer = L.geoJSON(data, {
-                style: {
-                    color: "#b34b32",
-                    weight: 2,
-                    fillColor: "#e8a18b",
-                    fillOpacity: 0.25
-                }
-            }).addTo(earthMap);
+          aez1Layer = L.geoJSON(data, {
+    style: {
+        color: "#553477",
+        weight: 0,
+        fillColor: "#8E6BBE",
+        fillOpacity: 0.40
+    }
+}).addTo(earthMap);
 
             console.log(
                 "AEZ 1 candidate layer loaded:",
@@ -170,37 +171,63 @@ if (mapElement && typeof L !== "undefined") {
 
         const infoContent = document.querySelector(".earth-info-content");
 
-        // Find the parent AEZ containing the clicked point
-        let selectedAEZ = null;
+    // Find the AEZ containing the clicked point
+let selectedAEZ = null;
 
-        if (parentAezLayer && typeof turf !== "undefined") {
+if (typeof turf !== "undefined") {
 
-            const point = turf.point([
-                event.latlng.lng,
-                event.latlng.lat
-            ]);
+    const point = turf.point([
+        event.latlng.lng,
+        event.latlng.lat
+    ]);
 
-            parentAezLayer.eachLayer(function (layer) {
+    // Check AEZ 1 first
+    if (aez1Layer) {
 
-                const polygon = layer.toGeoJSON();
+        aez1Layer.eachLayer(function (layer) {
 
-                if (turf.booleanPointInPolygon(point, polygon)) {
-                    selectedAEZ = layer.feature.properties;
-                }
+            const polygon = layer.toGeoJSON();
 
-            });
+            if (turf.booleanPointInPolygon(point, polygon)) {
+                selectedAEZ = layer.feature.properties;
+            }
 
-        }
+        });
+
+    }
+
+    // If not found, check AEZ 2–30
+    if (!selectedAEZ && parentAezLayer) {
+
+        parentAezLayer.eachLayer(function (layer) {
+
+            const polygon = layer.toGeoJSON();
+
+            if (turf.booleanPointInPolygon(point, polygon)) {
+                selectedAEZ = layer.feature.properties;
+            }
+
+        });
+
+    }
+
+}
 
         // Update information panel
         if (infoContent) {
 
             if (selectedAEZ) {
 
-                const subregion = String(selectedAEZ.SUBREG || "").trim();
-                const match = subregion.match(/^(\d+)/);
-                const aezNumber = match ? match[1] : "Unknown";
+              let aezNumber;
 
+if (selectedAEZ.REGNM === "Old Himalayan Piedmont Plain") {
+    aezNumber = "1";
+} else {
+    const subregion = String(selectedAEZ.SUBREG || "").trim();
+    const match = subregion.match(/^(\d+)/);
+    aezNumber = match ? match[1] : "Unknown";
+}
+                
                 infoContent.innerHTML = `
                     <h3>Selected Location</h3>
                     <h2>AEZ ${aezNumber}</h2>
